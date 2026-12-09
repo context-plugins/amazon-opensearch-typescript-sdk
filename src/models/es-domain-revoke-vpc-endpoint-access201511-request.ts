@@ -1,0 +1,20 @@
+import * as s from "../core/validation/index.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
+
+export type EsDomainRevokeVpcEndpointAccess201511Request = {
+  /** The account ID to revoke access from. */
+  account: string;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
+};
+
+export const esDomainRevokeVpcEndpointAccess201511RequestSchema: Schema<EsDomainRevokeVpcEndpointAccess201511Request> =
+  s.object<EsDomainRevokeVpcEndpointAccess201511Request>(
+    {
+      account: s.string(),
+      _keysMap: {
+        account: "Account",
+      },
+    },
+    { additionalProperties: s.json() },
+  );

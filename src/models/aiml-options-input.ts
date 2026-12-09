@@ -1,0 +1,35 @@
+import * as s from "../core/validation/index.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
+import {
+  naturalLanguageQueryGenerationOptionsInputSchema,
+  type NaturalLanguageQueryGenerationOptionsInput,
+} from "./natural-language-query-generation-options-input.js";
+import { s3VectorsEngineSchema, type S3VectorsEngine } from "./s3-vectors-engine.js";
+import {
+  serverlessVectorAccelerationSchema,
+  type ServerlessVectorAcceleration,
+} from "./serverless-vector-acceleration.js";
+
+export type AimlOptionsInput = {
+  naturalLanguageQueryGenerationOptions?: NaturalLanguageQueryGenerationOptionsInput;
+  s3VectorsEngine?: S3VectorsEngine;
+  serverlessVectorAcceleration?: ServerlessVectorAcceleration;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
+};
+
+export const aimlOptionsInputSchema: Schema<AimlOptionsInput> = s.object<AimlOptionsInput>(
+  {
+    naturalLanguageQueryGenerationOptions: s.optional(
+      s.lazy(() => naturalLanguageQueryGenerationOptionsInputSchema),
+    ),
+    s3VectorsEngine: s.optional(s.lazy(() => s3VectorsEngineSchema)),
+    serverlessVectorAcceleration: s.optional(s.lazy(() => serverlessVectorAccelerationSchema)),
+    _keysMap: {
+      naturalLanguageQueryGenerationOptions: "NaturalLanguageQueryGenerationOptions",
+      s3VectorsEngine: "S3VectorsEngine",
+      serverlessVectorAcceleration: "ServerlessVectorAcceleration",
+    },
+  },
+  { additionalProperties: s.json() },
+);

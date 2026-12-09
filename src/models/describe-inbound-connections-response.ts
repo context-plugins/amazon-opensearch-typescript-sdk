@@ -1,0 +1,29 @@
+import * as s from "../core/validation/index.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
+import { inboundConnectionSchema, type InboundConnection } from "./inbound-connection.js";
+
+export type DescribeInboundConnectionsResponse = {
+  /** List of inbound connections. */
+  connections?: InboundConnection[];
+  /**
+   * When nextToken is returned, there are more results available. The value of nextToken is a
+   * unique pagination token for each page. Send the request again using the returned token to
+   * retrieve the next page.
+   */
+  nextToken?: string;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
+};
+
+export const describeInboundConnectionsResponseSchema: Schema<DescribeInboundConnectionsResponse> =
+  s.object<DescribeInboundConnectionsResponse>(
+    {
+      connections: s.optional(s.array(s.lazy(() => inboundConnectionSchema))),
+      nextToken: s.optional(s.string()),
+      _keysMap: {
+        connections: "Connections",
+        nextToken: "NextToken",
+      },
+    },
+    { additionalProperties: s.json() },
+  );

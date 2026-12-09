@@ -1,0 +1,39 @@
+import * as s from "../core/validation/index.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
+import { esSamlOptionsOutputSchema, type EsSamlOptionsOutput } from "./es-saml-options-output.js";
+
+export type EsAdvancedSecurityOptions = {
+  /** True if advanced security is enabled. */
+  enabled?: boolean;
+  /** True if the internal user database is enabled. */
+  internalUserDatabaseEnabled?: boolean;
+  samlOptions?: EsSamlOptionsOutput;
+  /** Specifies the Anonymous Auth Disable Date when Anonymous Auth is enabled. */
+  anonymousAuthDisableDate?: Date;
+  /**
+   * True if Anonymous auth is enabled. Anonymous auth can be enabled only when AdvancedSecurity is
+   * enabled on existing domains.
+   */
+  anonymousAuthEnabled?: boolean;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
+};
+
+export const esAdvancedSecurityOptionsSchema: Schema<EsAdvancedSecurityOptions> =
+  s.object<EsAdvancedSecurityOptions>(
+    {
+      enabled: s.optional(s.boolean()),
+      internalUserDatabaseEnabled: s.optional(s.boolean()),
+      samlOptions: s.optional(s.lazy(() => esSamlOptionsOutputSchema)),
+      anonymousAuthDisableDate: s.optional(s.dateTime()),
+      anonymousAuthEnabled: s.optional(s.boolean()),
+      _keysMap: {
+        enabled: "Enabled",
+        internalUserDatabaseEnabled: "InternalUserDatabaseEnabled",
+        samlOptions: "SAMLOptions",
+        anonymousAuthDisableDate: "AnonymousAuthDisableDate",
+        anonymousAuthEnabled: "AnonymousAuthEnabled",
+      },
+    },
+    { additionalProperties: s.json() },
+  );
